@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday Nidhi 🎂</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+
+<body>
+
+<h1 class="glow">Happy Birthday Nidhi 💖</h1>
+
+<!-- Chat -->
+<div id="chatBox"></div>
+
+<!-- Cake -->
+<video id="cakeVideo" width="300" autoplay muted loop>
+    <source src="static/cake.mp4" type="video/mp4">
+</video>
+
+<button onclick="cutCake()">Cut Cake 🔪</button>
+
+<div id="balloonContainer"></div>
+
+<!-- Envelope -->
+<div id="envelope" onclick="openLetter()">
+    <div class="env-title">💌 A Letter For You</div>
+    <div class="env-sub">Click to open 💖</div>
+</div>
+
+<!-- Letter -->
+<div id="letter">
+    <h2>💌 For You Nidhi</h2>
+    <p id="typedText"></p>
+</div>
+
+<!-- Final Button -->
+<button class="final-btn" onclick="finalSurprise()">🎁 Reveal Final Surprise</button>
+
+<p id="finalMsg"></p>
+
+<!-- Photo Section -->
+<div id="photoSection" style="display:none;">
+    <h2 class="memory-title">📸 Memories Together 💖</h2>
+    <div class="photo-frame">
+        <img id="slide" src="static/images/img1.jpg">
+    </div>
+</div>
+
+<!-- Sounds -->
+<audio id="bgMusic" loop>
+    <source src="static/music.mp3">
+</audio>
+
+<audio id="cutSound">
+    <source src="static/cut.mp3">
+</audio>
+
+<script src="static/script.js"></script>
+
+</body>
+</html>

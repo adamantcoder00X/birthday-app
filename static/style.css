@@ -1,0 +1,190 @@
+body {
+    margin: 0;
+    text-align: center;
+    font-family: Arial;
+
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffdde1, #ffc3a0);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.glow {
+    color: white;
+    text-shadow: 0 0 20px pink;
+}
+
+.typing {
+    font-style: italic;
+    color: gray;
+    margin: 10px;
+}
+
+#cakeVideo {
+    width: 300px;
+    border-radius: 15px;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 0 20px pink;
+    transition: 0.3s;
+}
+
+#cakeVideo:hover {
+    transform: scale(1.05);
+}
+
+/* Balloon container */
+#balloonContainer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1; /* background */
+}
+
+/* Balloon */
+.balloon {
+    width: 40px;
+    height: 50px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -100px;
+    animation: floatUp 6s linear infinite;
+}
+
+/* Balloon colors */
+.balloon:nth-child(1) { background: red; }
+.balloon:nth-child(2) { background: pink; }
+.balloon:nth-child(3) { background: blue; }
+.balloon:nth-child(4) { background: yellow; }
+.balloon:nth-child(5) { background: purple; }
+
+/* Floating animation */
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+
+
+/* Chat */
+#chatBox {
+    width: 90%;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.message {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 15px;
+    max-width: 70%;
+}
+
+.left { background: white; text-align: left; }
+.right { background: #ff758c; color: white; margin-left: auto; }
+
+/* Envelope */
+#envelope {
+    width: 220px;
+    height: 140px;
+    margin: 20px auto;
+    background: linear-gradient(45deg, #ff758c, #ff7eb3);
+    border-radius: 15px;
+    display: none;
+    cursor: pointer;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Letter */
+#letter {
+    display: none;
+    background: #fff0f5; /* soft pink background */
+    padding: 30px;
+    width: 60%;
+    max-width: 500px;
+    margin: 30px auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+    font-family: 'Georgia', serif;
+    position: relative;
+    border: 3px dashed #ff69b4; /* dashed border like card */
+    transform: rotate(-1deg);
+    transition: transform 0.3s ease;
+}
+
+#letter:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+/* Letter Header */
+#letter h2 {
+    color: #ff1493;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 5px #ff69b4;
+}
+
+/* Letter Content */
+#typedText {
+    color: #800080;
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: center;
+    white-space: pre-line; /* preserve line breaks */
+}
+
+/* Add little corner decorations */
+#letter::before, #letter::after {
+    content: "💖";
+    position: absolute;
+    font-size: 25px;
+}
+
+#letter::before {
+    top: 10px;
+    left: 15px;
+}
+
+#letter::after {
+    bottom: 10px;
+    right: 15px;
+}
+
+/* Button */
+.final-btn {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    background: #ff416c;
+    color: white;
+    cursor: pointer;
+}
+
+/* Photos */
+.photo-frame {
+    width: 300px;
+    margin: 20px auto;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.photo-frame img {
+    width: 100%;
+}

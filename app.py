@@ -4,10 +4,14 @@ app = Flask(__name__)
 
 @app.route('/', methods=['GET','POST'])
 def login():
+    error = False  # default: no error
     if request.method == 'POST':
         if request.form['password'] == "13052006":
             return redirect('/home')
-    return render_template('login.html')
+        else:
+            error = True  # wrong password
+    # On GET request (refresh), error stays False
+    return render_template('login.html', error=error)
 
 @app.route('/home')
 def home():

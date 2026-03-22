@@ -7,9 +7,9 @@
 
 <body>
 
-<h1 class="glow">Happy Birthday Nidhi 💖</h1>
+<h1 class="glow"> H@ppy B!rthd@y /\/!Dh! 💖</H></h1>
 
-<!-- Chat -->
+
 <div id="chatBox"></div>
 
 <!-- Cake -->
@@ -17,9 +17,11 @@
     <source src="static/cake.mp4" type="video/mp4">
 </video>
 
-<button onclick="cutCake()">Cut Cake 🔪</button>
+<button id="cutButton" onclick="cutCake()">🎂 Cut the Cake 🔪</button>
 
 <div id="balloonContainer"></div>
+
+<div id="sprinkleContainer"></div>
 
 <!-- Envelope -->
 <div id="envelope" onclick="openLetter()">
@@ -29,22 +31,31 @@
 
 <!-- Letter -->
 <div id="letter">
-    <h2>💌 For You Nidhi</h2>
+    <h2>💌 Letter...</h2>
     <p id="typedText"></p>
 </div>
 
 <!-- Final Button -->
-<button class="final-btn" onclick="finalSurprise()">🎁 Reveal Final Surprise</button>
+<button class="final-btn" onclick="showPhotos()">🎁 Let me Reveal Final Surprise</button>
 
 <p id="finalMsg"></p>
 
 <!-- Photo Section -->
 <div id="photoSection" style="display:none;">
     <h2 class="memory-title">📸 Memories Together 💖</h2>
+    
     <div class="photo-frame">
-        <img id="slide" src="static/images/img1.jpg">
+        <img id="slide"
+             src="{{ url_for('static', filename='images/img1.jpg') }}"
+             data-img1="{{ url_for('static', filename='images/img1.jpg') }}"
+             data-img2="{{ url_for('static', filename='images/img2.jpg') }}"
+             data-img3="{{ url_for('static', filename='images/img3.jpg') }}"
+             data-img4="{{ url_for('static', filename='images/img4.jpg') }}"
+             data-img5="{{ url_for('static', filename='images/img5.jpg') }}"
+             data-img6="{{ url_for('static', filename='images/img6.jpg') }}"
+             data-img7="{{ url_for('static', filename='images/img7.jpg') }}"
+             data-img8="{{ url_for('static', filename='images/img8.jpg') }}">
     </div>
-</div>
 
 <!-- Sounds -->
 <audio id="bgMusic" loop>

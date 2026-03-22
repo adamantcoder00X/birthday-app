@@ -53,24 +53,23 @@ showChat();
 function cutCake() {
     let video = document.getElementById("cakeVideo");
 
-    // Stop loop for new video
-    video.loop = false;
-
     // Change to cut cake video
+    video.loop = false;
     video.src = "static/cut_cake.mp4";
-
-    // Reload + play
     video.load();
     video.play();
 
-    // Play sound
+    // Play cutting sound
     document.getElementById("cutSound").play();
 
     // Show envelope
     document.getElementById("envelope").style.display = "flex";
 
-    // Balloons 🎈
+    // Balloons
     launchBalloons();
+
+    // Sprinkles from top
+    launchSprinkles();
 }
 
 function launchBalloons() {
@@ -95,6 +94,29 @@ function launchBalloons() {
     }
 }
 
+function launchSprinkles() {
+    const container = document.getElementById("sprinkleContainer");
+
+    for (let i = 0; i < 50; i++) {
+        let s = document.createElement("div");
+        s.className = "sprinkle";
+
+        // Random horizontal position
+        s.style.left = Math.random() * 100 + "%";
+
+        // Random animation duration
+        let duration = 1.5 + Math.random() * 1.5; // 1.5s - 3s
+        s.style.animationDuration = duration + "s";
+
+        container.appendChild(s);
+
+        // Remove sprinkle after animation
+        setTimeout(() => {
+            s.remove();
+        }, duration * 1000);
+    }
+}
+
 // Letter
 function openLetter() {
     document.getElementById("letter").style.display = "block";
@@ -103,7 +125,7 @@ function openLetter() {
     music.volume = 0.5;
     music.play();
 
-    let text = "Dear Nidhi,\nYou are my favorite person 💖\nHappy Birthday 🎂✨";
+    let text = "Dear Nidhi...\nYou are one of the special person in my life 💖\ni really appreciate your friendship\nthis is just a small gift for you.\ni hope you'll like it\nonce again Happy Birthday 🎂✨";
 
     let target = document.getElementById("typedText");
     target.innerHTML = "";
@@ -121,28 +143,17 @@ function openLetter() {
     typeLetter();
 }
 
-// Final Surprise
-function finalSurprise() {
-    document.getElementById("finalMsg").innerText =
-        "💖 Our beautiful memories 💖";
 
+let currentIndex = 1;
+const totalPhotos = 8; // total number of photos
+
+function showPhotos() {
     document.getElementById("photoSection").style.display = "block";
+    const slide = document.getElementById("slide");
 
-    startSlideshow();
-}
-
-// Slideshow
-let images = [
-    "static/images/img1.jpg",
-    "static/images/img2.jpg",
-    "static/images/img3.jpg"
-];
-
-let index = 0;
-
-function startSlideshow() {
     setInterval(() => {
-        index = (index + 1) % images.length;
-        document.getElementById("slide").src = images[index];
-    }, 2000);
+        currentIndex++;
+        if (currentIndex > totalPhotos) currentIndex = 1;
+        slide.src = slide.getAttribute("data-img" + currentIndex);
+    }, 2000); // change photo every 2.5 seconds
 }

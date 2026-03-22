@@ -7,6 +7,99 @@ body {
     background-size: 400% 400%;
     animation: gradientBG 10s ease infinite;
 }
+/* login-body background */
+.login-body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffdde1, #ffc3a0);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+/* login box */
+.login-container {
+    background: rgba(255,255,255,0.2);
+    padding: 40px 60px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(255,105,180,0.3);
+}
+
+/* input field */
+.login-container input {
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 50px;
+    border: 3px solid #ff69b4;
+    outline: none;
+    width: 250px;
+    text-align: center;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* input focus glow */
+.login-container input:focus {
+    border-color: #ff416c;
+    box-shadow: 0 0 20px rgba(255,20,147,0.6);
+    transform: scale(1.05);
+}
+
+/* enter button */
+.btn-love {
+    margin-top: 20px;
+    padding: 15px 40px;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b, #ff758c);
+    background-size: 200% 200%;
+    box-shadow: 0 0 20px rgba(255,75,43,0.7);
+    transition: all 0.3s ease;
+    animation: enterBtnGlow 2s infinite alternate;
+}
+
+/* hover effect */
+.btn-love:hover {
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 0 30px rgba(255,75,43,1), 0 0 50px rgba(255,182,193,0.7);
+}
+
+/* click effect */
+.btn-love:active {
+    transform: scale(0.95) rotate(1deg);
+    box-shadow: 0 0 10px rgba(255,75,43,0.5);
+}
+
+/* glow animation */
+@keyframes enterBtnGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Error message styling */
+.error-msg {
+    color: #ff0044;
+    font-weight: bold;
+    margin: 10px 0;
+    animation: shake 0.5s;
+}
+
+/* Shake animation for error */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
 
 @keyframes gradientBG {
     0% { background-position: 0% 50%; }
@@ -15,7 +108,7 @@ body {
 }
 
 .glow {
-    color: white;
+    color: rgb(228, 110, 110);
     text-shadow: 0 0 20px pink;
 }
 
@@ -38,6 +131,52 @@ body {
     transform: scale(1.05);
 }
 
+#cutButton {
+    margin-top: 20px;
+    padding: 15px 35px;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b, #ff758c);
+    background-size: 200% 200%;
+    box-shadow: 0 0 20px rgba(255, 75, 43, 0.7);
+    transition: all 0.3s ease;
+    animation: cutBtnGlow 2s infinite alternate;
+}
+
+/* Hover effect */
+#cutButton:hover {
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 0 30px rgba(255, 75, 43, 1), 0 0 50px rgba(255, 182, 193, 0.7);
+}
+
+/* Click effect */
+#cutButton:active {
+    transform: scale(0.95) rotate(1deg);
+    box-shadow: 0 0 10px rgba(255, 75, 43, 0.5);
+}
+
+/* Glow animation */
+@keyframes cutBtnGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#cutButton::after {
+    content: "✨";
+    position: absolute;
+    font-size: 20px;
+    animation: sparkle 1s infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
 /* Balloon container */
 #balloonContainer {
     position: fixed;
@@ -78,6 +217,35 @@ body {
     }
 }
 
+/* Sprinkle container */
+#sprinkleContainer {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* so clicks go through */
+    overflow: hidden;
+    z-index: 10; /* above cake but below envelope if needed */
+}
+
+/* Individual sprinkle */
+.sprinkle {
+    width: 8px;
+    height: 12px;
+    background: linear-gradient(45deg, #ff5f6d, #ffc371);
+    position: absolute;
+    top: -20px;
+    border-radius: 3px;
+    opacity: 0.8;
+    transform: rotate(20deg);
+    animation: fallSprinkle 2s linear forwards;
+}
+
+/* Sprinkle falling animation */
+@keyframes fallSprinkle {
+    0% { transform: translateY(0) rotate(20deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(180deg); opacity: 0; }
+}
 
 /* Chat */
 #chatBox {

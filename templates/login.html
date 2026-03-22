@@ -10,6 +10,11 @@
 <div class="login-container">
     <h2>🔐 Enter Special Password</h2>
 
+    <!-- Show error message if wrong password -->
+    {% if error %}
+        <p class="error-msg">❌ Wrong password! Try again 😅</p>
+    {% endif %}
+
     <form method="POST">
         <input type="password" name="password" placeholder="Enter password" required>
         <br><br>
@@ -18,7 +23,6 @@
 </div>
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>
-
 
 </body>
 </html>

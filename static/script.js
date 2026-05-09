@@ -125,7 +125,7 @@ function openLetter() {
     music.volume = 0.5;
     music.play();
 
-    let text = "Dear Nidhi...\nYou are one of the special person in my life 💖\ni really appreciate your friendship\nthis is just a small gift for you.\ni hope you'll like it\nonce again Happy Birthday 🎂✨";
+    let text = "Dear Nidhi...\nYou are one of the special person in my life 💖\ni really appreciate your friendship\nI may be far away from you today, but trust me, my wishes are right there beside you. 🌍💫\nMissing the fun today, but sending you the biggest virtual hug and lots of happiness. 🤗\ni hope you'll like it\nonce again Happy Birthday 🎂✨ \nWith lots of love and best wishes\n~vivek ";
 
     let target = document.getElementById("typedText");
     target.innerHTML = "";
